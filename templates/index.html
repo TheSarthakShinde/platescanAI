@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlateScan — Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-icon">🔲</div>
+                <span class="logo-text">PlateScan</span>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active"><span class="icon">🏠</span> Scan a Plate</a>
+                <a href="#" class="nav-item"><span class="icon">🕒</span> History</a>
+                <a href="#" class="nav-item"><span class="icon">❤️</span> Favorites</a>
+                <a href="#" class="nav-item"><span class="icon">📊</span> Analytics</a>
+                <a href="#" class="nav-item"><span class="icon">👤</span> Profile</a>
+                <a href="#" class="nav-item"><span class="icon">⚙️</span> Settings</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="goal-box">
+                    <div class="goal-header">
+                        <span>Daily Goal</span>
+                        <span class="goal-percent" id="goalPercent">75%</span>
+                    </div>
+                    <div class="goal-sub" id="goalText">1,800 / 2,000 kcal</div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 75%;"></div></div>
+                </div>
+
+                <div class="nutrients-progress">
+                    <p class="np-title">Nutrients Progress</p>
+                    <div class="np-row"><span>Protein</span><span id="proteinProg">72 / 120g</span></div>
+                    <div class="bar-bg"><div class="bar-fill protein" style="width: 60%;"></div></div>
+                    
+                    <div class="np-row"><span>Carbs</span><span id="carbsProg">180 / 250g</span></div>
+                    <div class="bar-bg"><div class="bar-fill carbs" style="width: 72%;"></div></div>
+                    
+                    <div class="np-row"><span>Fats</span><span id="fatsProg">55 / 70g</span></div>
+                    <div class="bar-bg"><div class="bar-fill fats" style="width: 78%;"></div></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN DASHBOARD CONTENT -->
+        <main class="main-content">
+            <header class="top-header">
+                <div>
+                    <h1>Good morning, Sarthak! 👋</h1>
+                    <p class="subtext">Let's make every bite count.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn">🔔</button>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                
+                <!-- CENTER WORKSPACE / SCANNER -->
+                <section class="center-panel">
+                    <div class="scan-card">
+                        <div class="scan-status-badge" id="scanBadge">Scan Complete</div>
+                        
+                        <!-- Upload / Preview Box -->
+                        <div class="image-preview-container" id="dropZone">
+                            <input type="file" id="fileInput" accept="image/*" hidden>
+                            <img id="previewImg" src="" alt="Upload a plate" hidden>
+                            <div class="upload-placeholder" id="uploadPlaceholder">
+                                <p>📷 Click or Drop Food Image Here</p>
+                            </div>
+                            <div class="scanline" id="scanline" hidden></div>
+                        </div>
+
+                        <div class="scan-info-row">
+                            <div>
+                                <h2 id="foodName">Hearty Breakfast Plate</h2>
+                                <p class="portion-text" id="foodPortion">Estimated portion: 1 plate</p>
+                            </div>
+                            <button class="edit-btn" id="retakeBtn">Retake Photo</button>
+                        </div>
+
+                        <div class="calorie-macro-split">
+                            <div class="calories-box">
+                                <span class="cal-label">Calories</span>
+                                <div class="cal-value-row">
+                                    <span class="cal-num" id="caloriesNum">523</span> <span class="kcal">kcal</span>
+                                </div>
+                                <span class="cal-goal-tag">🔥 26% of daily goal</span>
+                            </div>
+
+                            <div class="quick-macros">
+                                <div class="q-macro"><span>🛡️ Protein</span><strong id="qProtein">47g</strong></div>
+                                <div class="q-macro"><span>⚡ Carbs</span><strong id="qCarbs">83g</strong></div>
+                                <div class="q-macro"><span>💧 Fats</span><strong id="qFats">63g</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="health-score-card">
+                            <div>
+                                <span class="hs-title">Health Score</span>
+                                <h3 id="healthStatus">Good Choice</h3>
+                                <p id="healthDesc">High in protein and fiber. Try adding more veggies!</p>
+                            </div>
+                            <div class="score-circle">
+                                <span class="score-num" id="healthScoreNum">82</span>
+                                <span class="score-max">/100</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detected Items Bar -->
+                    <div class="detected-section">
+                        <p class="section-label">Detected Items</p>
+                        <div class="tags-row" id="detectedItemsContainer">
+                            <span class="tag-item">Eggs</span>
+                            <span class="tag-item">Whole Wheat Bread</span>
+                            <span class="tag-item">Avocado</span>
+                            <span class="tag-item">Cherry Tomatoes</span>
+                            <span class="tag-item">Spinach</span>
+                        </div>
+                    </div>
+
+                    <button class="primary-scan-btn" id="triggerUploadBtn">
+                        🔍 Scan Another Plate
+                    </button>
+                </section>
+
+                <!-- RIGHT SIDEBAR (BREAKDOWN, TAGS, TIPS) -->
+                <aside class="right-panel">
+                    
+                    <!-- Nutrition Breakdown -->
+                    <div class="card">
+                        <h3>Nutrition Breakdown</h3>
+                        <div class="breakdown-list">
+                            <div class="b-row"><span>🔴 Protein</span><span id="bProtein">47g</span> <span class="pct">19%</span></div>
+                            <div class="b-row"><span>🟡 Carbs</span><span id="bCarbs">83g</span> <span class="pct">32%</span></div>
+                            <div class="b-row"><span>🟢 Fats</span><span id="bFats">63g</span> <span class="pct">49%</span></div>
+                            <div class="b-row"><span>🌾 Fiber</span><span id="bFiber">10g</span></div>
+                            <div class="b-row"><span>🍬 Sugar</span><span id="bSugar">6g</span></div>
+                            <div class="b-row"><span>🧂 Sodium</span><span id="bSodium">620mg</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Health Tags -->
+                    <div class="card">
+                        <h3>Health Tags</h3>
+                        <div class="chip-grid" id="healthTagsContainer">
+                            <span class="chip">High Protein</span>
+                            <span class="chip">Fiber Rich</span>
+                            <span class="chip">Healthy Fats</span>
+                            <span class="chip">Energy Boosting</span>
+                            <span class="chip">Balanced Meal</span>
+                        </div>
+                    </div>
+
+                    <!-- Tip for You -->
+                    <div class="card tip-card">
+                        <h3>Tip for You</h3>
+                        <p id="tipText">This plate offers a great balance of macronutrients. For a lighter option, consider reducing the portion of bread or using less oil in its preparation.</p>
+                    </div>
+
+                </aside>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
